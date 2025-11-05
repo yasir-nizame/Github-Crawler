@@ -38,8 +38,13 @@ jobs:
 
       - name: Setup environment variables
         run: |
-          echo "DATABASE_URL=postgres://postgres:postgres@localhost:5432/github_crawler" >> .env
+          echo "PGHOST=localhost" >> .env
+          echo "PGUSER=postgres" >> .env
+          echo "PGPASSWORD=postgres" >> .env
+          echo "PGDATABASE=github_crawler" >> .env
+          echo "PGPORT=5432" >> .env
           echo "GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}" >> .env
+
 
       - name: Wait for Postgres to be ready
         run: |
